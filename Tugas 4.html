@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oceanic — Konservasi Laut Nusantara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&family=Fraunces:ital,soft,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #020C1B;
+            --soft-bg: #F8FAFC; 
+        }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--soft-bg);
+            color: var(--deep-navy);
+        }
+        .serif { font-family: 'Fraunces', serif; }
+        .nav-solid { background: #020C1B; border-bottom: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .nav-active { padding-top: 1rem !important; padding-bottom: 1rem !important; background: rgba(2, 12, 27, 0.95); backdrop-filter: blur(10px); }
+        
+        .hero-full {
+            height: 100vh;
+            background: linear-gradient(rgba(2, 12, 27, 0.6), rgba(2, 12, 27, 0.4)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .grid-gallery { display: grid; gap: 2rem; }
+        @media (min-width: 768px) { .grid-gallery { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .grid-gallery { grid-template-columns: repeat(3, 1fr); } }
+        .card-reveal { transition: all 0.4s ease; border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .card-reveal:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+
+
+<body class="antialiased">
+
+    
+
+    <nav id="navbar" class="nav-solid fixed w-full z-[100] px-8 py-5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-[10px] font-bold uppercase tracking-[0.3em] text-white">
+            <div class="flex gap-10">
+                <a href="#home" class="hover:text-blue-400 transition-colors">Beranda</a>
+                <a href="#galeri" class="hover:text-blue-400 transition-colors">Galeri</a>
+                <a href="#visi" class="hover:text-blue-400 transition-colors">Visi</a>
+            </div>
+            <div class="text-xl font-black tracking-[0.4em]">OCEANIC<span class="text-blue-500">.</span></div>
+            <div class="flex gap-10 items-center">
+                <a href="#footer" class="hover:text-blue-400 transition-colors">Kontak</a>
+                <button class="bg-blue-600 text-white px-7 py-2 rounded-full font-bold hover:bg-white hover:text-black transition-all">AMBIL AKSI</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-full flex items-center justify-center text-center px-6">
+        <div class="text-white z-10">
+            <h1 class="text-6xl lg:text-[100px] font-extrabold leading-none tracking-tighter uppercase mb-8">Warisan <br> <span class="serif italic font-normal text-blue-300 lowercase">untuk</span> Masa Depan.</h1>
+            <p class="text-lg lg:text-xl font-light opacity-80 max-w-2xl mx-auto mb-10 leading-relaxed">Menjaga setiap tetes kehidupan di samudera kita.</p>
+            <a href="#galeri" class="inline-block border-2 border-white px-10 py-4 rounded-full font-bold uppercase text-[10px] tracking-widest hover:bg-white hover:text-black transition-all">Jelajahi Program</a>
+        </div>
+    </section>
+
+    <section id="visi" class="pt-32 pb-20 px-8">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <h1 class="text-7xl lg:text-[110px] font-extrabold leading-[0.9] tracking-tighter">
+                    The Deep <br> <span class="serif italic font-light text-blue-800">Silence.</span>
+                </h1>
+                <p class="text-xl text-slate-500 max-w-md leading-relaxed">
+                    Mendokumentasikan keheningan bawah laut melalui lensa teknologi dan dedikasi konservasi berkelanjutan.
+                </p>
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                        <div class="w-2 h-2 bg-blue-600 rounded-full animate-ping"></div>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-widest self-center opacity-40 italic">Live Data: 2,400m Depth Exploration</p>
+                </div>
+            </div>
+            <div class="hero-shape shadow-2xl relative group overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1551244072-5d12893278ab?q=80&w=2000" class="w-full h-full object-cover grayscale-[20%] group-hover:scale-110 transition-transform duration-1000" alt="Ocean">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-white px-8">
+        <div class="max-w-7xl mx-auto border-y border-slate-100 py-20 grid grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="text-center space-y-2">
+                <h4 class="text-5xl font-black tracking-tighter">98<span class="text-blue-600">%</span></h4>
+                <p class="text-[10px] font-bold uppercase tracking-[0.3em] opacity-40">Data Integrity</p>
+            </div>
+            <div class="text-center space-y-2">
+                <h4 class="text-5xl font-black tracking-tighter">4.2k</h4>
+                <p class="text-[10px] font-bold uppercase tracking-[0.3em] opacity-40">Species Logged</p>
+            </div>
+            <div class="text-center space-y-2">
+                <h4 class="text-5xl font-black tracking-tighter">180</h4>
+                <p class="text-[10px] font-bold uppercase tracking-[0.3em] opacity-40">Stations</p>
+            </div>
+            <div class="text-center space-y-2">
+                <h4 class="text-5xl font-black tracking-tighter">12</h4>
+                <p class="text-[10px] font-bold uppercase tracking-[0.3em] opacity-40">Ocean Zones</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-32 px-8">
+        <div class="max-w-7xl mx-auto bg-[#0A2540] rounded-[60px] p-12 lg:p-24 text-white overflow-hidden relative">
+            <div class="absolute right-0 top-0 w-1/2 h-full opacity-20 pointer-events-none">
+                <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?q=80&w=1000" class="object-cover h-full" alt="Turtle">
+            </div>
+            <div class="relative z-10 max-w-2xl space-y-8">
+                <h2 class="text-5xl lg:text-7xl font-bold tracking-tighter leading-tight">Melampaui Batas Cakrawala Biru.</h2>
+                <p class="text-blue-200/60 text-lg leading-relaxed">
+                    Kami tidak sekadar meneliti, kami membangun narasi visual tentang bagaimana laut bernapas di tengah perubahan iklim global.
+                </p>
+                <button class="bg-white text-black px-10 py-4 rounded-full font-bold uppercase text-[10px] tracking-[0.2em] hover:bg-blue-400 transition-colors">
+                    Pelajari Metodologi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-32 px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 text-center">
+                <h2 class="text-4xl font-black uppercase tracking-tighter mb-4">Inisiatif Konservasi</h2>
+                <div class="w-16 h-1 bg-blue-600 mx-auto mb-6"></div>
+            </div>
+            <div class="grid-gallery">
+                <div class="card-reveal"><img src="https://images.pexels.com/photos/13561345/pexels-photo-13561345.jpeg" class="w-full h-64 object-cover"><div class="p-6"><h4 class="font-bold uppercase text-sm mb-2">Restorasi Karang</h4><p class="text-xs text-slate-500">Pemulihan terumbu karang alami.</p></div></div>
+                <div class="card-reveal"><img src="https://images.pexels.com/photos/4620443/pexels-photo-4620443.jpeg" class="w-full h-64 object-cover"><div class="p-6"><h4 class="font-bold uppercase text-sm mb-2">Proteksi Fauna</h4><p class="text-xs text-slate-500">Menjaga spesies laut langka.</p></div></div>
+                <div class="card-reveal"><img src="https://images.pexels.com/photos/4560370/pexels-photo-4560370.jpeg" class="w-full h-64 object-cover"><div class="p-6"><h4 class="font-bold uppercase text-sm mb-2">Bebas Plastik</h4><p class="text-xs text-slate-500">Pembersihan sampah plastik laut.</p></div></div>
+                <div class="card-reveal"><img src="https://images.pexels.com/photos/3487160/pexels-photo-3487160.jpeg" class="w-full h-64 object-cover"><div class="p-6"><h4 class="font-bold uppercase text-sm mb-2">Hutan Mangrove</h4><p class="text-xs text-slate-500">Rehabilitasi pesisir pantai.</p></div></div>
+                <div class="card-reveal"><img src="https://images.pexels.com/photos/11195127/pexels-photo-11195127.jpeg" class="w-full h-64 object-cover"><div class="p-6"><h4 class="font-bold uppercase text-sm mb-2">Edukasi Maritim</h4><p class="text-xs text-slate-500">Literasi kelautan generasi muda.</p></div></div>
+                <div class="card-reveal"><img src="https://images.pexels.com/photos/4620455/pexels-photo-4620455.jpeg" class="w-full h-64 object-cover"><div class="p-6"><h4 class="font-bold uppercase text-sm mb-2">Riset Ilmiah</h4><p class="text-xs text-slate-500">Penelitian biodiversitas laut.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+<footer id="footer" class="bg-[#010811] text-white pt-24 pb-12 px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-16 mb-20">
+                
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <div class="text-3xl font-black uppercase tracking-[0.3em] mb-4">
+                            OCEANIC<span class="text-blue-500">.</span>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed text-sm lg:text-base">
+                            Kami adalah kolektif kecil yang berbasis di pesisir Timur, berdedikasi untuk mencatat perubahan di bawah permukaan laut Nusantara. Melalui riset mandiri dan kolaborasi lokal, kami berupaya menjaga agar cerita tentang samudera kita tetap hidup.
+                        </p>
+                    </div>
+                    
+                    <div class="flex gap-8 items-center">
+                        <a href="#" class="text-[10px] font-bold uppercase tracking-widest hover:text-blue-400 transition-colors">Instagram</a>
+                        <a href="#" class="text-[10px] font-bold uppercase tracking-widest hover:text-blue-400 transition-colors">LinkedIn</a>
+                        <a href="#" class="text-[10px] font-bold uppercase tracking-widest hover:text-blue-400 transition-colors">YouTube</a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <h5 class="text-blue-500 text-[10px] font-bold uppercase tracking-widest">Eksplorasi</h5>
+                    <ul class="space-y-4 text-sm text-slate-300">
+                        <li><a href="#home" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#galeri" class="hover:text-white transition-colors">Arsip Konservasi</a></li>
+                        <li><a href="#visi" class="hover:text-white transition-colors">Metodologi</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Laporan Tahunan</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+                        <h5 class="text-white text-sm font-bold mb-4 italic serif">Ada Ide Kolaborasi?</h5>
+                        <p class="text-xs text-slate-400 mb-6 leading-loose">
+                            Kami selalu terbuka untuk berdiskusi tentang riset kelautan, edukasi sekolah, atau sekadar berbagi kopi jika Anda sedang berada di Labuan Bajo.
+                        </p>
+                        <div class="space-y-3">
+                            <p class="text-sm font-medium">halo@oceanic.id</p>
+                            <p class="text-xs text-slate-500">Jl. Pantai Pede, Labuan Bajo, Manggarai Barat, NTT</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+                    Dibuat dengan rasa bangga di Nusantara &copy; 2026
+                </div>
+                
+                <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-600">
+                    <a href="#" class="hover:text-blue-500 transition-colors">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-blue-500 transition-colors">Aturan Etika</a>
+                    <a href="#" class="hover:text-blue-500 transition-colors">Media Kit</a>
+                </div>
+
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 italic">
+                    Setiap tetes sangat berarti.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Perbaikan: Mencari elemen dengan ID navbar yang sudah ditambahkan
+        window.onscroll = function() {
+            var nav = document.getElementById('navbar');
+            if (window.pageYOffset > 50) {
+                nav.classList.add("nav-active");
+            } else {
+                nav.classList.remove("nav-active");
+            }
+        };
+    </script>
+</body>
+</html>

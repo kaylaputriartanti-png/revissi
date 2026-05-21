@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environs - Menjaga Kelestarian Lingkungan</title>
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green: #28a745;
+        }
+        
+        /* Topbar */
+        .topbar {
+            background: #1a3c34;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--green) !important;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--green) !important;
+        }
+        .donate-btn {
+            background: var(--green);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        .donate-btn:hover {
+            background: #218838;
+            color: white;
+        }
+        
+        /* Hero Carousel */
+        .carousel-item img {
+            height: 100vh;
+            object-fit: cover;
+            filter: brightness(0.75);
+        }
+        .carousel-caption {
+            bottom: 30%;
+            text-align: left;
+            padding-left: 5%;
+        }
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+        .carousel-caption p {
+            font-size: 1.3rem;
+            max-width: 600px;
+        }
+        
+        /* About Us - Decorative Frame */
+        .about-img {
+            border: 12px solid #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 25px 25px 0 -10px #28a745;
+            overflow: hidden;
+        }
+        
+        /* Feature Cards */
+        .feature-card {
+            transition: all 0.4s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 30px rgba(40, 167, 69, 0.2);
+        }
+        
+        /* Services / Causes - Negative margin */
+        .causes-section {
+            margin-top: -120px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Stats */
+        .stat-box {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        .gallery-item img {
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(40, 167, 69, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Volunteer Hover */
+        .volunteer-card {
+            transition: all 0.3s;
+        }
+        .volunteer-card:hover .social-icons {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .social-icons {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a3c34;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- 1. TOPBAR -->
+    <div class="topbar py-2">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <!-- Kiri: Kontak -->
+                <div class="d-flex align-items-center gap-4">
+                    <span><i class="bi bi-geo-alt-fill me-1"></i>Jl. Lingkungan Hijau No. 10, Jakarta Selatan</span>
+                    <span><i class="bi bi-envelope-fill me-1"></i>environs@gmail.com</span>
+                    <span><i class="bi bi-telephone-fill me-1"></i>(021) 555-1234</span>
+                </div>
+                
+                <!-- Kanan: Social Media -->
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-twitter-x fs-5"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-youtube fs-5"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR (Sticky) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fs-3" href="#">
+                <i class="bi bi-leaf-fill text-success me-1"></i>
+                Environs
+            </a>
+            
+            <!-- Toggler -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menu -->
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link px-3" href="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="service">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="causes">Causes</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="events">Events</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="pages">Pages</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Donate Button -->
+            <a href="#" class="btn donate-btn d-none d-lg-block">
+                <i class="bi bi-heart-fill me-1"></i> Donate Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- 3. HERO CAROUSEL -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+            
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <img src="https://images.pexels.com/photos/37016992/pexels-photo-37016992.jpeg" class="d-block w-100" alt="Edukasi Lingkungan">
+                <div class="carousel-caption">
+                    <h1 class="text-white">WARISAN MASA DEPAN</h1>
+                    <h2 class="text-white display-5 fw-bold">Edukasi Untuk Perubahan</h2>
+                    <p class="text-white fs-4">Membantu kamu sadar lingkungan sejak dari kecil. Jadikan mentor hari esok calon pemimpin bangsa.</p>
+                    <a href="#" class="btn btn-success btn-lg px-5 py-3 rounded-5 fw-semibold">Daftar Sebagai Penggerak</a>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <img src="https://images.pexels.com/photos/29280661/pexels-photo-29280661.jpeg" class="d-block w-100" alt="Konservasi Alam">
+                <div class="carousel-caption">
+                    <h1 class="text-white">BERDIRI BERSAMA ALAM</h1>
+                    <h2 class="text-white display-5 fw-bold">Lindungi Bumi Kita</h2>
+                    <p class="text-white fs-4">Setiap aksi kecil hari ini, menyelamatkan generasi besar esok hari.</p>
+                    <a href="#" class="btn btn-success btn-lg px-5 py-3 rounded-5 fw-semibold">Bergabung Sekarang</a>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <img src="https://images.pexels.com/photos/19396233/pexels-photo-19396233.jpeg" class="d-block w-100" alt="Perubahan Iklim">
+                <div class="carousel-caption">
+                    <h1 class="text-white">AKSI NYATA</h1>
+                    <h2 class="text-white display-5 fw-bold">Untuk Bumi yang Lebih Hijau</h2>
+                    <p class="text-white fs-4">Bersama kita wujudkan lingkungan yang lestari dan berkelanjutan.</p>
+                    <a href="#" class="btn btn-success btn-lg px-5 py-3 rounded-5 fw-semibold">Donasi Sekarang</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+        
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+    </div>
+
+    <!-- 4. ABOUT US (2 Kolom) -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Kiri: Gambar dengan bingkai dekoratif -->
+                <div class="col-lg-6">
+                    <div class="about-img">
+                        <img src="https://images.pexels.com/photos/31692286/pexels-photo-31692286.jpeg" class="img-fluid w-100" alt="About Us">
+                    </div>
+                </div>
+                
+                <!-- Kanan: Teks + Checklist -->
+                <div class="col-lg-6">
+                    <h5 class="text-success fw-bold">TENTANG KAMI</h5>
+                    <h2 class="display-5 fw-bold mb-4">Tujuan Kami Adalah Menjaga Kelestarian Alam</h2>
+                    <p class="lead">Kami adalah organisasi yang berkomitmen untuk memelihara ekosistem dan meningkatkan kesadaran tentang pentingnya kelestarian. Bersama, kita bisa menciptakan dunia yang lebih hijau dan generasi mendatang.</p>
+                    
+                    <!-- Checklist -->
+                    <ul class="list-unstyled mt-4">
+                        <li class="d-flex align-items-start mb-3">
+                            <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                            <div>Memelihara ekosistem global dan keanekaragaman hayati</div>
+                        </li>
+                        <li class="d-flex align-items-start mb-3">
+                            <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                            <div>Meningkatkan kesadaran lingkungan di masyarakat</div>
+                        </li>
+                        <li class="d-flex align-items-start mb-3">
+                            <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                            <div>Mendukung program pendidikan dan aksi nyata</div>
+                        </li>
+                        <li class="d-flex align-items-start mb-3">
+                            <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                            <div>Berkolaborasi dengan komunitas lokal dan internasional</div>
+                        </li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-outline-success btn-lg px-5 rounded-5 mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FEATURE CARDS (What We Do) -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-success fw-bold">WHAT WE DO</h5>
+                <h2 class="display-5 fw-bold">Kontribusi Nyata Untuk Menjaga Kelestarian Lingkungan</h2>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 text-center">
+                        <img src="https://images.pexels.com/photos/37095564/pexels-photo-37095564.jpeg" class="card-img-top" alt="Pengelolaan Daerah">
+                        <div class="card-body">
+                            <h5 class="card-title">Pengelolaan Daerah</h5>
+                            <p class="card-text">Mengembangkan program pengelolaan limbah dan daerah hijau secara berkelanjutan.</p>
+                            <a href="#" class="btn btn-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 text-center">
+                        <img src="https://images.pexels.com/photos/37101660/pexels-photo-37101660.jpeg" class="card-img-top" alt="Keamanan Strategis">
+                        <div class="card-body">
+                            <h5 class="card-title">Keamanan Strategis</h5>
+                            <p class="card-text">Strategi perlindungan hutan dan lahan basah dari ancaman eksternal.</p>
+                            <a href="#" class="btn btn-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 text-center">
+                        <img src="https://picsum.photos/id/201/600/400" class="card-img-top" alt="Penyelamatan Terumbu">
+                        <div class="card-body">
+                            <h5 class="card-title">Penyelamatan Terumbu</h5>
+                            <p class="card-text">Konservasi terumbu karang dan ekosistem laut yang terancam.</p>
+                            <a href="#" class="btn btn-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card feature-card h-100 text-center">
+                        <img src="https://picsum.photos/id/251/600/400" class="card-img-top" alt="Meningkatkan Habitat">
+                        <div class="card-body">
+                            <h5 class="card-title">Meningkatkan Habitat</h5>
+                            <p class="card-text">Membangun kembali habitat satwa liar dan tanaman endemik.</p>
+                            <a href="#" class="btn btn-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SERVICES / CAUSES (3 Kartu dengan margin negatif) -->
+    <section class="causes-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-success fw-bold">DONATIONS</h5>
+                <h2 class="fw-bold">Uang Anda akan menyelamatkan hidup kami.</h2>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Card 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow border-0">
+                        <img src="https://picsum.photos/id/1015/600/400" class="card-img-top" alt="Bantu Kami">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Bantu Kami Lebih Banyak</h5>
+                            <h6 class="text-muted">Melindungi Lingkungan</h6>
+                            <p class="card-text">Dukung program reboisasi dan pendidikan lingkungan di seluruh Indonesia.</p>
+                            <a href="#" class="btn btn-success w-100 rounded-5">Donasi Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow border-0">
+                        <img src="https://picsum.photos/id/133/600/400" class="card-img-top" alt="Bantu Kami">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Bantu Kami Lebih Banyak</h5>
+                            <h6 class="text-muted">Melindungi Lingkungan</h6>
+                            <p class="card-text">Bersama kita jaga lautan dan pantai dari sampah plastik.</p>
+                            <a href="#" class="btn btn-success w-100 rounded-5">Donasi Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow border-0">
+                        <img src="https://picsum.photos/id/201/600/400" class="card-img-top" alt="Bantu Kami">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Bantu Kami Lebih Banyak</h5>
+                            <h6 class="text-muted">Melindungi Lingkungan</h6>
+                            <p class="card-text">Program konservasi satwa liar dan habitat mereka.</p>
+                            <a href="#" class="btn btn-success w-100 rounded-5">Donasi Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="container mt-5">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-6">
+                <div class="stat-box p-4 text-center">
+                    <i class="bi bi-tree-fill text-success fs-1"></i>
+                    <h3 class="fw-bold text-success mt-3">380+</h3>
+                    <p class="mb-0">Beavers Saved</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="stat-box p-4 text-center">
+                    <i class="bi bi-currency-dollar text-success fs-1"></i>
+                    <h3 class="fw-bold text-success mt-3">$539.5</h3>
+                    <p class="mb-0">Funds Collected</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="stat-box p-4 text-center">
+                    <i class="bi bi-people-fill text-success fs-1"></i>
+                    <h3 class="fw-bold text-success mt-3">718+</h3>
+                    <p class="mb-0">Volunteer</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="stat-box p-4 text-center">
+                    <i class="bi bi-calendar-check text-success fs-1"></i>
+                    <h3 class="fw-bold text-success mt-3">487+</h3>
+                    <p class="mb-0">Days of Help</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT CAUSES -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">RECENT CAUSES</h2>
+                <h5 class="text-success">Lingkungan Membutuhkan Perlindungan Kita</h5>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow h-100">
+                        <img src="https://picsum.photos/id/251/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Save Now</span>
+                            <h5>Pertama: Kegiatan Lingkungan</h5>
+                            <p class="text-muted small">Reboisasi hutan tropis yang terancam deforestasi.</p>
+                            <a href="#" class="btn btn-success btn-sm rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow h-100">
+                        <img src="https://picsum.photos/id/1005/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Save Now</span>
+                            <h5>Bersihkan Pantai dari Sampah</h5>
+                            <p class="text-muted small">Aksi bersih-bersih pantai bersama komunitas lokal.</p>
+                            <a href="#" class="btn btn-success btn-sm rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow h-100">
+                        <img src="https://picsum.photos/id/133/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Save Now</span>
+                            <h5>Bantu Hewan Liar</h5>
+                            <p class="text-muted small">Program penyelamatan dan rehabilitasi satwa liar.</p>
+                            <a href="#" class="btn btn-success btn-sm rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow h-100">
+                        <img src="https://picsum.photos/id/201/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Save Now</span>
+                            <h5>Desa Ramah Lingkungan</h5>
+                            <p class="text-muted small">Membangun desa berkelanjutan berbasis energi terbarukan.</p>
+                            <a href="#" class="btn btn-success btn-sm rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. EVENTS -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">UPCOMING EVENTS</h2>
+                <p class="lead">Bantulah hari ini karena besok mungkin Anda yang membutuhkan lebih banyak bantuan!</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Event 1 -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow">
+                        <div class="position-relative">
+                            <img src="https://picsum.photos/id/1015/600/400" class="card-img-top" alt="">
+                            <div class="position-absolute top-0 start-0 bg-success text-white px-3 py-1 rounded-bottom-end">15 Apr 2026</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Environmental Day 2026</h5>
+                            <p class="text-muted"><i class="bi bi-geo-alt"></i> Taman Nasional, Jakarta</p>
+                            <p class="text-muted"><i class="bi bi-clock"></i> 08:00 - 16:00 WIB</p>
+                            <p class="card-text">Aksi bersih-bersih dan edukasi lingkungan bersama masyarakat.</p>
+                            <a href="#" class="btn btn-outline-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow">
+                        <div class="position-relative">
+                            <img src="https://picsum.photos/id/133/600/400" class="card-img-top" alt="">
+                            <div class="position-absolute top-0 start-0 bg-success text-white px-3 py-1 rounded-bottom-end">22 Apr 2026</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Earth Day Celebration</h5>
+                            <p class="text-muted"><i class="bi bi-geo-alt"></i> Pantai Indah Kapuk</p>
+                            <p class="text-muted"><i class="bi bi-clock"></i> 07:00 - 12:00 WIB</p>
+                            <p class="card-text">Penanaman pohon dan seminar perubahan iklim.</p>
+                            <a href="#" class="btn btn-outline-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 shadow">
+                        <div class="position-relative">
+                            <img src="https://picsum.photos/id/201/600/400" class="card-img-top" alt="">
+                            <div class="position-absolute top-0 start-0 bg-success text-white px-3 py-1 rounded-bottom-end">10 Mei 2026</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Volunteer Training</h5>
+                            <p class="text-muted"><i class="bi bi-geo-alt"></i> Kantor Environs</p>
+                            <p class="text-muted"><i class="bi bi-clock"></i> 09:00 - 15:00 WIB</p>
+                            <p class="card-text">Pelatihan relawan untuk program konservasi hutan.</p>
+                            <a href="#" class="btn btn-outline-success rounded-5">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. LATEST NEWS -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">LATEST NEWS &amp; BLOG</h2>
+                <p class="lead">Help today because tomorrow you may be the one who needs more helping!</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow">
+                        <img src="https://picsum.photos/id/251/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Environment</span>
+                            <h6 class="text-muted">08 Apr 2026</h6>
+                            <h5>Save The Tropical Forests</h5>
+                            <a href="#" class="btn btn-success btn-sm rounded-5 mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow">
+                        <img src="https://picsum.photos/id/1005/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Environment</span>
+                            <h6 class="text-muted">07 Apr 2026</h6>
+                            <h5>Save The Coral Reefs</h5>
+                            <a href="#" class="btn btn-success btn-sm rounded-5 mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow">
+                        <img src="https://picsum.photos/id/133/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Environment</span>
+                            <h6 class="text-muted">06 Apr 2026</h6>
+                            <h5>Save The Polar Ice</h5>
+                            <a href="#" class="btn btn-success btn-sm rounded-5 mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow">
+                        <img src="https://picsum.photos/id/201/600/400" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Environment</span>
+                            <h6 class="text-muted">05 Apr 2026</h6>
+                            <h5>Save The Rainforest</h5>
+                            <a href="#" class="btn btn-success btn-sm rounded-5 mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. GALERI FOTO -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-success">OUR WORK</h5>
+                <h2 class="fw-bold">We consider environment welfare</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/1015/600/600" class="img-fluid w-100" alt="Gallery 1">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/133/600/600" class="img-fluid w-100" alt="Gallery 2">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/201/600/600" class="img-fluid w-100" alt="Gallery 3">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/251/600/600" class="img-fluid w-100" alt="Gallery 4">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/1005/600/600" class="img-fluid w-100" alt="Gallery 5">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/29/600/600" class="img-fluid w-100" alt="Gallery 6">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/160/600/600" class="img-fluid w-100" alt="Gallery 7">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 gallery-item">
+                    <img src="https://picsum.photos/id/180/600/600" class="img-fluid w-100" alt="Gallery 8">
+                    <div class="gallery-overlay">
+                        <i class="bi bi-plus-circle fs-1 text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. VOLUNTEER -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <!-- Volunteer 1 -->
+                        <div class="col-md-6">
+                            <div class="volunteer-card card border-0 shadow h-100 position-relative overflow-hidden">
+                                <img src="https://picsum.photos/id/64/600/400" class="card-img-top" alt="Relawan 1">
+                                <div class="card-body text-center">
+                                    <h5>Sarah Williams</h5>
+                                    <p class="text-success mb-1">Koordinator Program</p>
+                                    <div class="social-icons d-flex justify-content-center gap-3 mt-3">
+                                        <a href="#" class="text-dark"><i class="bi bi-facebook"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-instagram"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-linkedin"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Volunteer 2 -->
+                        <div class="col-md-6">
+                            <div class="volunteer-card card border-0 shadow h-100 position-relative overflow-hidden">
+                                <img src="https://picsum.photos/id/1005/600/400" class="card-img-top" alt="Relawan 2">
+                                <div class="card-body text-center">
+                                    <h5>Ahmad Rizki</h5>
+                                    <p class="text-success mb-1">Field Coordinator</p>
+                                    <div class="social-icons d-flex justify-content-center gap-3 mt-3">
+                                        <a href="#" class="text-dark"><i class="bi bi-facebook"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-instagram"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-linkedin"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Volunteer 3 -->
+                        <div class="col-md-6">
+                            <div class="volunteer-card card border-0 shadow h-100 position-relative overflow-hidden">
+                                <img src="https://picsum.photos/id/201/600/400" class="card-img-top" alt="Relawan 3">
+                                <div class="card-body text-center">
+                                    <h5>Maya Sari</h5>
+                                    <p class="text-success mb-1">Education Officer</p>
+                                    <div class="social-icons d-flex justify-content-center gap-3 mt-3">
+                                        <a href="#" class="text-dark"><i class="bi bi-facebook"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-instagram"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-linkedin"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Volunteer 4 -->
+                        <div class="col-md-6">
+                            <div class="volunteer-card card border-0 shadow h-100 position-relative overflow-hidden">
+                                <img src="https://picsum.photos/id/251/600/400" class="card-img-top" alt="Relawan 4">
+                                <div class="card-body text-center">
+                                    <h5>John Doe</h5>
+                                    <p class="text-success mb-1">Conservation Specialist</p>
+                                    <div class="social-icons d-flex justify-content-center gap-3 mt-3">
+                                        <a href="#" class="text-dark"><i class="bi bi-facebook"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-instagram"></i></a>
+                                        <a href="#" class="text-dark"><i class="bi bi-linkedin"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Text -->
+                <div class="col-lg-4">
+                    <div class="bg-white p-5 rounded-4 shadow">
+                        <h4 class="fw-bold">BECOME A VOLUNTEER</h4>
+                        <h5 class="text-success">Kami Peduli terhadap Kesejahteraan Lingkungan</h5>
+                        <ul class="list-unstyled mt-4">
+                            <li class="mb-3"><i class="bi bi-check-circle text-success me-2"></i>Ikut serta dalam aksi nyata</li>
+                            <li class="mb-3"><i class="bi bi-check-circle text-success me-2"></i>Berkontribusi untuk masa depan hijau</li>
+                            <li class="mb-3"><i class="bi bi-check-circle text-success me-2"></i>Bergabung dengan komunitas peduli lingkungan</li>
+                            <li class="mb-3"><i class="bi bi-check-circle text-success me-2"></i>Dapatkan pengalaman dan sertifikat</li>
+                        </ul>
+                        <a href="#" class="btn btn-success w-100 py-3 rounded-5">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="footer text-white py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Kolom 1: Tentang Kami -->
+                <div class="col-lg-3">
+                    <h5 class="mb-4">Tentang Kami</h5>
+                    <p class="small">Environs adalah organisasi nirlaba yang berkomitmen menjaga kelestarian alam Indonesia melalui pendidikan, konservasi, dan aksi langsung.</p>
+                    <div class="d-flex gap-3">
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-twitter-x"></i>
+                        <i class="bi bi-instagram"></i>
+                        <i class="bi bi-youtube"></i>
+                    </div>
+                </div>
+                
+                <!-- Kolom 2: Navigasi Cepat -->
+                <div class="col-lg-3">
+                    <h5 class="mb-4">Navigasi Cepat</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Our Causes</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Events</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none">Blog</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Kolom 3: Newsletter -->
+                <div class="col-lg-3">
+                    <h5 class="mb-4">Newsletter</h5>
+                    <p class="small">Daftar untuk menerima update program dan aksi lingkungan terbaru.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control rounded-start-5" placeholder="Email Anda">
+                        <button class="btn btn-success rounded-end-5 px-4">Subscribe</button>
+                    </div>
+                </div>
+                
+                <!-- Kolom 4: Galeri Kecil -->
+                <div class="col-lg-3">
+                    <h5 class="mb-4">Our Gallery</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <img src="https://picsum.photos/id/1015/100/100" class="rounded-3" alt="">
+                        <img src="https://picsum.photos/id/133/100/100" class="rounded-3" alt="">
+                        <img src="https://picsum.photos/id/201/100/100" class="rounded-3" alt="">
+                        <img src="https://picsum.photos/id/251/100/100" class="rounded-3" alt="">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-top border-light mt-5 pt-4 text-center small">
+                ©️ 2026 Environs. All Rights Reserved. | Developed with ❤️ for the Environment
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        // Optional: Auto close mobile menu after click (optional enhancement)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbar = document.getElementById('navbarNav');
+                if (navbar.classList.contains('show')) {
+                    navbar.classList.remove('show');
+                }
+            });
+        });
+        
+        console.log('%c✅ Landing Page Environs dengan Bootstrap 5 telah selesai!', 'color:#28a745; font-size:16px; font-weight:bold');
+    </script>
+</body>
+</html>

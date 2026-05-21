@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Manajemen Siswa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+   
+</head>
+
+
+<body>
+    
+  
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section
+  class="text-white text-center py-5"
+  style="
+    background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+    url('https://images.pexels.com/photos/10646607/pexels-photo-10646607.jpeg');
+    background-size: cover;
+    background-position: center;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    " 
+>
+  <div class="container">
+     <h1 class="display-3 fw-bold" id="beranda">Sistem Manajemen Siswa</h1>
+     <p class="lead">
+       Kelola  data kehadiran, profil, dab akademik siswa dengan mudah dan efisien
+       </p>
+       <div class="mt-4">
+      <a href="#siswa" class="btn btn-primary btn-lg me-2">Lihat Tabel</a>
+      <button type="button" class="btn btn-outline-light btn-lg position-relative">Panduan</a>
+      <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+      </span>
+      </button>
+      </div>
+  </div>
+</section>
+
+
+ <!-- ================= BREADCRUMB ================= -->
+<nav class="container mt-4" aria-label="breadcrumb">
+  <ol class="breadcrumbi">
+
+</nav>
+
+<nav class="navbar bg-body-tertiary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAlAMBEQACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAFAAMEBgcCAQj/xABGEAABAwMBBQQHBQUGBAcAAAABAgMEAAURMQYSIUFRE2FxgQcUIjKRobEjQlJiwRUzctHwJUNTgqLhFpLj8SZVY3N0ssL/xAAaAQACAwEBAAAAAAAAAAAAAAAABAIDBQEG/8QANREAAgIBAwMBBQcDBAMAAAAAAAECAxEEITEFEkETIjJRYXEUgZGhscHRFUJSBjNi8CQ04f/aAAwDAQACEQMRAD8A3GgBUANyH2o7Dj77iW2m0la1qOAlI4kmgDCnbi9tzteq+KC02uFlu3oIxkDVfidfgOVZ3UNR2Q9NcsqtltgsqsKGFpSofmSDWLG2a4ZR3MYVDhr9+K0c8wnH0q5ay9cSJd7GjaoGd5LS2z1Q6oVbHqN65f5EvUaOxFW3+5uVyb6YkGrF1SzykHqs73bkn93f7inxcJ/Wp/1SX+J31RE3nltJcB/XjXf6r/xO+qcKTd1cFbSXI+CsfrR/VH/ic9b5DS4Upz99fLsof/JIqD6pPxFB6r+AwvZ+A8cyjJknq9IUarfUbnwc9WQ61Y7Uz+7gNH+IlX1NVPW3y/uI+pJ+QhEbYjLHZMNNjQ7iAOFVw1FimpNsFJ5Lzs3N7aOY6z7ben5hXpa5qcVJDKeVkN1M6KgBUAKgDwqA1oAxnb7adzbC4nZrZ97+ym1f2hMR7rpH3En8IOvU45DjRqL1RDL5ITl2olwYjMKM2xHTuoQMAV5uyx2ScpCzedyRUDhCul0i2uH63KUrss4BQneyfKraaJ2y7I8koxcnhEBu9OS9oRboSWyw22HHnicnGNE/EfOr3plCj1J8+CXZiOWGl5KFAHiQeI4YNKR5RBGcxtoJ6LXPYnvPLQ8laWZAUQpDoA9nI8q3p6St2RlBLK5XyGOxZWAjOusqPsXbHmJLqZDjoQXN7KjgKzknXQVTVTCWrmmtiKiu9k/Z6W+/O3V3aW+lDZWtp+H2fd73cao1UIxhnsS+jIzxjgTW006WZD1stJkQo5IU52mFHHHgPDjij7FXDCsniTBwS5Yct9wZm25E4bzTahlQd9koPMGkranXZ6fP0K2mnglg5GRVRwVABC2TFx3ULbPtpP8AzDpWloNV2PslwXVz8F6t85qcwHWj4p5itwvJdACoAh3W6QbRDXLuUtmKwjVx1QA8B1PdQBke0e19025Uu37PpegWM5S9MWN1x8dE40Hdr1xpS2o1UKFvu/gQlNRH7VbItqiJjQ0BLadepPU15+26V0u6Qs23yS1ndQpW6o4GcJGSfCqkssCkXLaZN2tk2MG3YbmrB3/3u7xUgnkrHKtmrROmyMveXkujX2tM5talSrXI2ekqypxjtoDh+8MZA8j+tduShar4/HEgez7kMWTZ2VKtiZ8Nx6Jc0PHd7XKApPDHL5+NTv1cI2dkknFrwdlNJ4fBfIYkCM2Jim1vgYWpoEJJ7s1iWdnc+zgoeM7AdnZuCxbZsWQ8pbD7peUtWElo41B5Y6mm5ayyc4yit0sE+9t7EZyxW2dbY1shXPIjLLqShaHFZPXHjVi1VtdkrJw528o73yTy0EIFtuDDrnrl2clsLbUjcU0lJBOOOR3fWqLL6mvZhh5yRlJPhFcctF6g2xdqYiLfQHi4xKjSezUDp7Q4Z8KfV9Flnqt42w01n8C1Si3k9v705yFA2eQpT85xCVSfazk67uen8hXdPGHfLUPaPj+QgllyCGzDT7bxEd+UxFZ9l+HNRkoOPuK0xzpfVyjKPtJNvhr9yE2nsG7dd4NycebhvhxbKsKGme8dR30nbp7KknNckHFonA4ORwNUkSfBnvR3g7HVhzmCeCq1tHrkvYsLoWeGW213+LNw24exf0KF8AT3H9K10090XhfNdAxP0wbH3CLK/wCJmZUi5QW1bz8aU4ViOOA9kfg69O8E441lYBj+z9wj3K2tPRkpQjGNwDG7jlivM6muVdjUhSSae5JuLzse3yHo7XavIbUpDf4iBwFQqipTSk8I4uSiQLhcmg/cYEeVIdDe9KfmkhtJ1IQkEfqe4VtW1UvFc2kvGOfvYw4xezCbdnVc5DM5EZAg3JoLltKOOyX+NHf/AL9aXep9KLrb9qPHz+pDu7dvgWG1WmPbYrDKQXVsApQ66BvAE5IHDgO6kLr52ycuM+CtybCFUERUAcOtNvNLaeQlbawUrQoZCgdQRXU3F5QFWtkaPE26lMxWG2GhC4IbSANU8q0rZyno4yk8vJa3mG5bMVllR5QBAutmg3RAEpr7Qe48j2XEHuNX06iyp+y9vh4JKbQIuttvJhRbVEkqeZcJS/KcVhYTyB7sfHSnKbqO92yWH4ROLjnLK/aI0x99hu0xmkmFJUlc5J3StOdFDnw+VPXTrUW7H7y4/gsk158l5iXeDNmvxIr4cdZGVY0I7jzxWLZp7K4KclsyhxaWSdmqSJDn3KS1NiW+2xhKuMhQCAfujv8AgfAA1sdMjY0237IxXk0u12x+LDQ3KmOuvaqKVYSD0SDyrXb+BaEXmW3mVtPIC21pKVpUMhQOoNcA+e7VFOyu3Vz2dUomOF5YKuaSN5P+kgeVZ/Uqu6vvXgqtW2S6Vgi4IuNgjXOa3IlPSFISN0xwvDZGvEU1Vq51QcYr7/JNTwsBZKUpSEpACQMADQClnu8sgKuACZl5ASr1MJKU+88vO4PAaq+lbei6LZbH1bn2xKLNRGD7Vu/h/J1bYUhTqZk951TuPs2irAR3lI4Z+lJay2jPp6eOI/H4l8e7t9oKUiACjwpKds5M1TKkxlRQhLhIwVZTw+Rp6VkPskYZ3z/JY2uwOOoS60pted1Qwd0kH4ikk+15RBANbk+1PJbU6ZDKjhsv8c/lKtQrvOc1uaXTabqEe2PsWL8GU22uv2msr80E4U9qZlKcodSMqaVqO/vHeKzNXortJPtsX3+CcJxmsxeUSz0pVEis3HZ2ShgQ7K8mNEfdUuTrvDIGh6d3fWhVq4d3fastLYtjNcsL2i0RLRG7GIjX33D7y/E/pS1+onfLuk/uISk5PcIJAJ48BqaojHuaSOINejy1pWuXfX05dkKLbOR7iBrj5Dyr1dUFXBQQ3FYWC81M6KgDEPTCyIPpFsc9HsmQwEr/AMqiP/1VV8e6qSIzWwa768sKCoAiXWcLfFLgR2jquDTecb6unhV+n08rp4XC3fyR1Y8g64yly3DG3sMIOHd3RxXNP8I+f19F0XpcZf8AkWL6fyJavUen7EOTq1xvWZJeWPsmDuoTjgV9fLl3+Arv+oNe0/s0Pv8A4OaKrEfUfL/Q6ve0cKzudk8l1yQU76W0JxkEkanhyrA0+inesrZGhGDkdQ77Fl2YTy40wpSVewtYyFDl31yelnC308ZBwaeCrWfa65ybjFYlOxktOLAcV2eDjnxzWlfoKlW5RTyWyqjhllvG0sG1TGo7yVudojfUtog7ozwPfzrOo0Vl0XJeCqNbkicy9DvVvK2VB2O5w3sEYI8dCKqxbpbU+JIi1jZoClpxLqm1rIkR1YS4nge5Q8Ryr3lE6upaROa55+pkWd2mt9l7fsTxeuzYaXIb91zspKk/cyMhYHQ4ryOo6XZVfKlc4yvmaddkbK+8LggjIIPhWYTFXAEvPq7yue4R8eH60zoo918UThyaLs/HEWyw2QMYaBPieJ+Zr0o0EKAFQBjXp7GL3ssrr24/1NVGfus5Lgnp90eFeT8iZ7QBWrvIJnreVxTHcCEeI9o/FWB5V6fQ6bt6ZKaW88fhkXlPOpjD7xMpCGkI1wNevfXqq4KEFFcIx5y7pOXxB0jad2zux4aI2UoUpbxV/eAqJ9n4ivJa7p0p6iyU3zweg0qjZSmvgBNqb4i9ym1NMhppoFKFHiteeR/lXNJpnp4tN5Y3CHatztjZC8Ot9vJiGK2EB0qfCt/c67iQVgcNSBnlTaeCWSZI2HuKEt9m6lxb3BCDEkpyemVNYzQGQHcbTcLUlJnQ3GWysoSvAKCRqMjhnuPHuoDJYrRtexb7ImKIp9ZZG62AfZX+Ynl4Vl3dPlZd352ZVKvLzkIxbiLvuzQyWiplKFg6FQJzju4j+hXoOi6aVFc8vZvYx+o9qkorlCmK3FJV/iAIPeQQofQ/GmdfXmdVi5Ul+D5KtG8qcXxgNWNwmKtgnPq69xJ/KRkfDTyryPWdOqNU+3h7j+ns9StSfIRrKLjrGWHf8v8A9hT3T/8AfROv3jTYYxEY/wDbT9K9AND1ACoAxr08nev2yzY/9Y/FTX8qhZ7jOS4CCfdHhXlPImR7lIXFt8h9tCVrbbJQkngVcvnVtFXq2xr+LwGy3ZXX0JmplI3ikPHfSoagKAIPkcjyr2/S4Kei9KXjKf4mbqpuq9WL5HsNxxTIQ+ndebwlfQ8NR3GtStvt35E7UlLMeGdyI7UhstvtJcTphQ+ldlCM1iXBGFkoPMXgOei6z2aNf5AdjdpN3O1iuOHIbSMBQA/FxBzrg91Y+r06qeY8M39FqnfFqXKL9bYTTlvn2uQVIfS4UvP/AH3ScFDuTqcY8CkjQUoPHMWRIukpEaWjsxblhUtWMJceHFAT+XBC/NI60AdSIMS6XSd6zHbXCbY7CSlY9l9ZAVxHPdTjB6qPSgDFm7Ja0zpEiKypUVThMZt5W9uI5Z69ePWtfS6SKipT3bMPWa6cpONbwgkABwGn0p5GY23uyG6lUma2BkMMHKzj3l8gPCqZx9Sa+C/UYhL063vu/wBCfbpZYmJb3N4SX9wnOiUp1+JxXl+uw9a6Ul/Yln72aWjXbUs+clgrzQwOI/du+A+opzp//sIsq940i3K34EdXVpP0r0QySaAFQBi3pqPabc7NtD7rSj8Vf7VXc8VSZGXAUryooRLwhS7XJCASoIyABx4cf0pnRzUNRCT8M5JZTRXHUvNLS/FAdb1UgHBIPH2fPj5nrXv/AEPTtd1fD5X7/UyVbGdaqs2xw/5HzJaTGVIKj2aElRyCNNeB50y5pR7hdVtz7FyM+j5l3a3a31aWtxEBplbq22lFORwAGRx1V8qx7NZbN5Twb9WgphHEllmiRNmHtntomLi2/wBta2W3VOOOEBxobp4HkR393nUbdTK2HbLk7VpI02ucOGghcLUl+BKv05oKuKWkvsoOjCWz2iEgab2uVa8caYpYcFIQ1Mk3GG6kLamXVhCkKHBSQw2sg9xCDQA4uCbVCnWWE2S1KjPrh+1lQXg7yCTrqCD0yOVCeDj4K63sA/8A8OyXZcpxq4+rKLDLKhutKCcgKP3jny8dacs1tkniOyEaun1R3msszLZy9uS3Ux5ftKWMtrIwc9DTWk1Tm+ye4prdFGuPqV8BmU+tADcZHaSFDgNAnvUeQpyyUksR5M6uCftT2Q5AYUiZDQVb7hWCSNAlIJP1495rD6nVDT6CeXmUnu/ix+ix3XZSwkiz14tD46zosdUmmtE8XxJw5NCsat+0RSP8MCvSDROoAVAGH+lRZe9K1pa5NREH4lz+VUap4okQn7ocrzAqRLo04/bpDbKlJdKCUFBwcjiPpV2nlGNsXLjO4b+CsNv+roBOC0RkK5DwPTu1HLI093VdZpvYsXdDxJfuZtlUb8uG0vKZ5cCm4WqQmE4lwqTgbp88fWm7Wran2PJTRmm+LsWBz0U3VGzt0uUmdElErjBDaUtHKlbwOMnAHmeVY8dPZJ4wb1mpphHPcaPF2oc2hgXeC5DSy+mIt1pLbm/2iBwI4gceI+NSv08qcZfJDT6qN+e3wW24usv2OS6khTK4q1AjQpKT+lLjRW7bn9qtb/8A5k2D4+oj/egA7dftLpaWkH7RDy3lcdEBtSSfitNAFYb9Icdcl1L8F0QyVJbebVvqI0BUjGcHuzrTX2O3sUluJfb6vUcHt+hiFnivuXdlQacQlDm8oqSRgcaNNXP1Vsd1l1aolvnJbXpjDK9xS0lzGdwKGfPpWrdqYVLfd/BcmHVp7LN1x8+D23pfeusY7xSclSgMj2Ry67uSNdTjQAV57q8py07tuWM+6v1b+Zpafsg+yG/xZaa8mMjjIyojqlQ+Rq7TPFsX8yUeS+7Mr37LH7t4f6jXqBsKUAeGgDC/SAre9MrAP3YrQ+Sv50trP9iRCz3Sw15oVPKAK1ch6pcXUNN9mhYCwDxQrOpyBlJzrqOPKvVdI1t8adl3pbbcr+RXU0VzabeJMYblxQvG8204rhxKRnzHA/Gt+jV02+7s/nsIWaa2K33R7OlIhoadeUUMqeSl5xI3ihBOCoDnVmotlXX3ROaWmNtvbIuOyMSRa9tI7UkJUl+I6WH2zlt9B3CFJPlpy+dZ2pvjdWn5NXSaaVFzT3TRZL/GnWywXVqCG3YS4zpQ2tWFR8g5A0BR0GQRoM8AETSAzb9z/aUZbK4r65M9Dpa9Tej9mQyU431nA4JxjBPE4FBwtYjLhxJtwmupclqZUVKSMJbQASEJ7uedSePQAOmLS1O26wwZqwlAkltuI2sZU+OG8sDkgD7x1JGBzrWlrFGUYQ3MSGgcoysm8cklxxLaCpxQSkc1HAp9yUVlmYouTwkRkvR8lUdLQJ4lWMZPXA9pXkPOs+zXVRk41R7pfL92OLS2NZseEGbAhKoqpJQvtHVkb6+BUAToOQ14V4/quottvcbHx4XCNKuuFcVGHAVrMJjkf98kdc/SrKdrI/UlHkumxqt6yIH4VkV6obDlACNAGE+kMdl6Y46jw34rR+Sx+lL6xZol9CFnulirzIqeUACr2ULkw2Crs3XSvsntQlQx7JHMHP0rS6dfbpnK6vfHKOy0/rQkn4Ij1tlqBDsJl7+FxJz5KAr0Uf8AUGkn76a/MzfsVi3hP9SDc2k+pKizGlRg6kob7QAJzywRkfOnq9dpdXBwhIhGm+masxx8DvYD0iubNhFtvaFP21skNrAy5G5HH4k9w49M6VltfE9Dnu3Rq90v1vuMCOIKn5KS4zIWhuO5kshYKifZ4cBnB1xigASm5TJ0m8Msv+tOInsiAgn2TgIe7TIHBAQtKTrnHMqxQASum1j0LZ43F6wTXi40FobY3XULBGeKhonGuR8aAMQF3k7TbRG7XV5spaGUAHDbSQfYQgeJ8TTWljHv7pcLcT11klV2w3bLCqK5KKVfs514J0UtKU48N8irbesaCLw5Z+iZlV6S+K22HHITzMZx2SlESM2necKCCvHQAcMmkb+vQkvT00faewxToW5rueQ7EKFRWVNI3EFtJSnoMcBXk7M97Uh17DtQODjH70HoCflVlSzNEo8ly2JB/YoJ5uHHwFerY2g/XAFQBinpnZ9T272fngYDzJQVdd1X/U+dV3ruqkiMlsFgcgEaEV5UUFQBWbxJTNQpDgCH4j6krRnGWzwCh/p8K2tBD0pp/wBsl+fwNfpaULkrF7M00ErRcw+lMeSoJkp4An+9HUd/UUprdFKmXdH3f0+RRr9BZpZ8ey+P+/Ib2ksLd6jp+0U2+1ns1ZJTk9R+tVaXVehLdbMShPtZH2DjxrROSidY2ZsxhR+2xv4VwOE/mAOcYORx3hg16Cu1Wx71wMp53NUiTrFtSkpadS7IjkhbYcLbzBOo9kggd4OD1NWHSDYoNnsFwuKrW45NelOhXZMZd7ABIBSVEkDiCrKiNccqAIqp0KXIlRIFiekOJcO+2yUuNLUTk7xCw2nOckKOfy0AZttbZ37htD65dnY0ZoYTJfjvIWhpeeDQCUpIIBxvHe7yOAqq6c4VtwWWclJpbFraQlppCUlRSlIAKjk4HU15iTcnliZW75P9fUI8UlbKVYB5OOHgMdwPPmfCtrQaX0IO+xb42N7p2k9GuWrtWMLb6hq3ymnlvRmBvIi7rZcB4FWOIHhw+PdWTbW4pSl5MSUXFLPkmVSQPVK7Np1Z0Sg8e88KZ0ke66KJwWWX/ZZksWGIlQwpSN8+Zz+telGgrQAqAMz9PNsMnZaNdGxly2yUqJ6IXhJ+e78KOQBVnlpnW2PIQfeQM15a+DhY4ibWHgmVUcK9tFbt51UsNFbSwA6kapI4b3hjAPhWz03VRS9Gb+htdK1dUU6L/df5MBr7V7IjLaUhOAAsZ3jjOc/CttrJ6WxTuTUGnHjD3z95Mt824oSpL9zahhOnbtOPoPmASPMikbNDTP8At/A89q9BKO/o4+jyvwDqorN0isvtyEtzAhJ7ZhWitcEdAfMcsVjV32aWbXj5mMnKDwGbVc3DhvaVqzynED7OTPT2SsY5r3VBfnuq7jrWxTqqrVs9y6M0ydJvTTyOyDDkxoDCGt31WKB/DxWvwPA9BVduuphsnl/IjKyKBL7Xrchx+WlDjrgCSEp3UBI0SE6YGgzWRdrbbJbPCKZTk2DJz7UJaWoZtcchBUTIXucwMJCQSTx0q/SaaWoy5yexbTTK14WX9NwBJnXKatTb43ms497cQryxk+dbFOipqeYxy/mei0fTYxak6t/+T/ZDScupaUpSt9KikIaJypXEYHPrTE+xxbnwjSv9KdPdqOFyvGxbbNC9RgpbWkB1R317ugPTyAArzGrv9a1yXHg8Zq7/AF7nNLC8fQm0qLHK2jMlRLa2cOTHQDjUIHEn9fKtTpleZufwLql5NVbSlCEoQAEpAAA5CtovOqAFQBEutvYutukwJad5iS0ppwdxGKAMA2XdlbPXqZs1dTh6O4UoUeAVzBHiCD51mdR0/cvUiUWx8ouoOdKxCk9GtDApTh+3eS6gtOLcWotlO6QCenhXrdK4ejFRecI9x0qdL0sYRll43AgckRovbIdcSXHihplYBwnPf4VZuhTvuoq702sywk8cfePmYG3mUy2kZXxKwndKf6PfRLD94tlqY90Y6iCefOP++SQ1eFbieyM05RvFCXSd1Occzjyqp0UyeXFFLr0NiTVLzjOz4X4khy7upfaZVMl5dAPFeN3PAZqP2TT59xHXo+nxshBw3ljzxn4kRF0MmSGHC+vK1IO8+VYxzKelTjTVF+zFHKFo3cq41Llr4vbzj4ET9oqWw8iOG2Xk+2js8e0kHjkdatzthEvtspVyjWlGS3WPKXP3km3LkJkPLlJ3WnUpWHAfYzpwzpnpXVnO41o53Rsk7Fs1nPj/AOfQtOzMZCUvvKjKSsuew6tOCpJSPdzyzmsDqdvdYlGWUeb6tbGeofpyzH8g7WXkyzlxxDLa3XVBKEDeUo6AVKEXOSijqWQt6Nrc5MfkbRS2ygO/ZREEe62NT5nh8etemoqVUFBDcVhYNAq46KgBUAKgDNPS9sU/eI7d+srf9qwU+0hGr7Y44H5k8cdQSOlcaTWGcaKpsntE1doobcO7JbACkfrXn9XpHVLK4YtOOGWGkiA3IjsyUbkhpDiOi05qcJyg8weCUZSi8xeGCpWzrDwPZPKQPwODtEH48fnWhX1S6O0sM0quraiK7Z4kvnuC3tlngFBDUVaFIKMIWUEDOeAIx86cj1Wl+8mhuHVNLJYsqxtjYiO7OSQlKUxZCRuBtW4pCgpI0zk/Or11DTPyWPWaCSSTlHbHC3XzOFbNvryPVZg4JSk7yRugac6HrtN/l+p2Wp6c8+1Lxj5Y4+X4khGzUpXERghXaFzedfAIJ190H4VCXUtMuMnJdS0S4jJvOc8b/jwEI2y4QlCXnm0BOgZbyR/mVn6UrPq3+EBWXV2klVWljjywtGtMKOoLSyFuDRbvtEeGdPKs+3WXW7SZnX6q+95sk2TjSwuKgAXbYju2t3/Z8NSk2eMoGbKTw3zqEJPM/wDfpnd0Ol9Nd8uf0Ga4YWWbHHYajMNsMNpbabSEoQkYCQNAK0SwdoAVACoAVAHhGRQBl/pA9Gi5ctV92UUiPcgSt2P7qHzzI5BXyPdrUZRUliRxpPkp9r2sLMg26/x3YU1o7q0upKePnWPqOnSj7Ve5RKtrgtLL7T6d9pxKk9QazJJxe5Wd1w4KgBUAKgD2gDygBUARZ9xh25gvTZCGkAfePE+A51ZXVOx4ijqTfBDtdsvO3agmIl22WD+8mLThyQOiB079PHStrS6GNftT3YxCvt5Nbslog2S3NQLYwlmO1okDUnUk8yetaBYEKAFQAqAFQAqAFQAsUABdpNlrLtKwGrxBbfKRhDo9lxH8KhxFAGfyfQ9JhuFzZvaN9hP+DKa3x8U4+lVzqhNe0iLinyDn7H6QrQftbZGurQ+/FeGf+VWD8KTn06qXGxB1IGubYIgPBi+26ZbnTww+ypOfA8/EUpPpk17ryQdTDMC82+enMWU2vzpKzT21+8itprkn61QcB10vlutSSZspDasZ3c5Pw1q+rTW2+6iSi2DYt/ul4H/h3Z+fNSfddLe42f8AMeFaFfS5f3ywWKn4sLRdjNvLsMzZUKzNHkg9s4Phw+dNw0FEPGSaqiizWH0W2S3PJl3NT14mg57WacoB7kafHNORiorEVgsxgvaUpSkJSkAAYAA0roHtACoAVACoAVACoAVACoAVACoA8NADMhhmU2pmS0h1pWqHEhQPkaAM22/9HezjVmnXi3xF2+Yw2pxJiObiSQM+7xA8gKJcbhgxyPtXeEWxTIlcgN/d9rG7nGf6NLT0VLsy0V9kcm6bA7CbPxLbEujkP1ye+2lxT8w9oQT+EaDxAzTPC2Jl9SABujgAOAFB06oAVACoAVACoAVACoA//9k==" alt="Logo" width="80" height="80" class="d-inline-block align-text-center">
+      <strong>SMK NEGERI 1 TENGARAN</strong>
+    </a>
+   <ul class="nav justify-content-end">
+      <li class="nav-item">
+       <a class="nav-link" href="#beranda"><strong>Beranda</strong></a>
+     </li>
+     <li class="nav-item">
+       <a class="nav-link active" aria-current="page" href="#visi misi"><strong>Visi & Misi</strong></a>
+     </li>
+     <li class="nav-item">
+       <a class="nav-link" href="#jurusan"><strong>Jurusan</strong></a>
+     </li>
+     <li class="nav-item">
+        <a class="nav-link" href="#siswa"><strong>Siswa</strong></a>
+     </li>
+</li>
+  </div>
+</nav>
+
+<div class="container text-center">
+    <div class="row">
+    <div class="col">
+        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-mortarboard-fill" viewBox="0 0 16 16">
+  <path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/>
+  <path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466z"/>
+</svg>Lulusan
+<br>
+<p>SMK Negeri Tengaran meluluskan banyak siswa yang tak hanya bekerja namun juga berwirausaha dan sekolah tinggi..</p>
+    </div>
+    <div class="col">
+        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-award-fill" viewBox="0 0 16 16">
+  <path d="m8 0 1.669.864 1.858.282.842 1.68 1.337 1.32L13.4 6l.306 1.854-1.337 1.32-.842 1.68-1.858.282L8 12l-1.669-.864-1.858-.282-.842-1.68-1.337-1.32L2.6 6l-.306-1.854 1.337-1.32.842-1.68L6.331.864z"/>
+  <path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>
+        </svg>Prestasi
+        <br>
+        <p>SMK Negeri Tengaran mendapat beberapa prestasi baik dari tingkat lokal sampai internasional ...</p>
+    </div>
+    <div class="col">
+        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-building-fill" viewBox="0 0 16 16">
+  <path d="M3 0a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h3v-3.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V16h3a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1zm1 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5M4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM7.5 5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5m2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM4.5 8h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5m2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5"/>
+</svg>Fasilitas
+<br>
+<p>SMK Negeri Tengaran memiliki lingkungan belajar yang nyaman serta kelengkapan sarana dan prasarana ...</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-book-half" viewBox="0 0 16 16">
+  <path d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783"/>
+</svg>Kurikulum
+<br>
+<p>Kurikulum SMK Negeri Tengaran menerapkan Kurikulum Merdeka untuk semua tingkat/kelasnya ...</p>
+    </div>
+    <div class="col">
+        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
+  <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/>
+</svg>Budaya Industri
+<br>
+<p>SMK Negeri Tengaran telah menerapkan beberapa budaya industri di lingkungan sekolah ...</p>
+    </div>
+  </div>
+</div>
+  
+
+<!-- ================= VISI & MISI ================= -->
+<section class="container my-5">
+  <h3 class="text-center mb-4" id="visi misi">Visi & Misi Lembaga</h3>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <div class="card h-100 shadow">
+        <div class="card-header bg-primary text-white fw-bold">Visi Sekolah</div>
+        <div class="card-body">
+          <p>
+            “Menciptakan insan bertakwa, berakhlak santun, optimis, lugas, 
+            terampil dan inovatif guna menjunjung martabat bangsa.”
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <div class="card h-100 shadow">
+        <h5 class="card-header bg-success text-white fw-bold">Misi Sekolah</h5>
+        <div class="card-body">
+          <ul class="list-group" type="none">
+            <li class="d-flex list-group-item align-items-start border-bottom pb-3 mb-3">
+              <span class="badge bg-primary rounded-pill me-3">01</span>
+               Meningkatkan kualitas pendidikan
+            </li>
+
+            <li class="d-flex list-group-item align-items-start border-bottom pb-3 mb-3">
+              <span class="badge bg-primary rounded-pill me-3">02</span>
+               Mengembangkan keterampilan siswa</li>
+
+            <li class="d-flex list-group-item align-items-start border-bottom pb-3 mb-3">
+              <span class="badge bg-primary rounded-pill me-3">03</span>
+               Menanamkan nilai karakter dan disiplin</li>
+
+            <li class="d-flex list-group-item align-items-start border-bottom pb-3 mb-3">
+              <span class="badge bg-primary rounded-pill me-3">04</span>
+               Mendorong inovasi dan kreativitas</li>
+          </ul>
+       
+      </div>
+</section>
+
+
+<!-- ================= CARD GROUP JURUSAN ================= -->
+<section class="container my-5">
+  <h3 class="text-center mb-4" id="jurusan">Ringkasan Angkatan Perjurusan</h3>
+
+   <div class="row g-4">
+    <!-- RPL -->
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="https://images.pexels.com/photos/160107/pexels-photo-160107.jpeg" class="card-img-top" alt="Jurusan RPL">
+        <div class="card-body">
+          <h5 class="card-title">RPL</h5>
+          <p class="card-text">Rekayasa Perangkat Lunak & gim.fokus pada codingh,web,dan mobile apps</p>
+          <h6 class="card-title">siswa:115</h6>
+          <h6 class="card-title">lab:4 ruangan</h6>
+       <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 60%"></div>
+</div>
+<br>
+<a href="rpl.html" class="btn btn-outline-primary text-end">Baca Selengkapnya</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TKJ -->
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="https://images.pexels.com/photos/5354507/pexels-photo-5354507.jpeg" class="card-img-top" alt="Jurusan TKJ">
+        <div class="card-body">
+          <h5 class="card-title">TKJ</h5>
+          <p class="card-text">Teknik Komputer & komunikasi. ahli dalam infrastruktur server dan jaringan</p>
+          <h6 class="card-title">siswa:115</h6>
+          <h6 class="card-title">lab :3 ruangan</h6>
+        <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 85%"></div>
+</div>
+<br>
+<a href="tkj.html" class="btn btn-outline-primary text-end">Baca Selengkapnya</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TATA BOGA -->
+    <div class="col-md-4">
+      <div class="card h-30">
+        <img src="https://images.pexels.com/photos/8511792/pexels-photo-8511792.jpeg" class="card-img-top" alt="Jurusan Tata Boga">
+        <div class="card-body text-center">
+          <h5 class="card-title">TATA BOGA</h5>
+          <p class="card-text">seni kuliner & tata boga menciptakan tenaga profesional di bidang hospital dan restoran</p>
+          <h6 class="card-title">siswa:115</h6>
+          <h6 class="card-title">dapur:3 standar industri</h6>
+          <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+</div>
+<br>
+<a href="kuliner.html" class="btn btn-outline-primary text-end">Baca Selengkapnya</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSANA -->
+    <div class="row g-4 justify-content-center mt-2">
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="https://images.pexels.com/photos/36731191/pexels-photo-36731191.jpeg" class="card-img-top" alt="Jurusan AKL">
+        <div class="card-body">
+          <h5 class="card-title">Busana</h5>
+          <p class="card-text">Desain dan produksi busana. fokus pada kreativitas fashion dan teknik menjahit modern.</p>
+          <h6 class="card-sublitle">Siswa: 120</h6>
+          <h6 class="card-sublitle">Studio: 4 Workshop</h6> 
+           
+          <div class="progress" role="progressbar" aria-label="Default striped example" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar progress-bar-striped" style="width: 60%"></div>
+          </div>
+          <br>
+          <a href="busana.html" class="btn btn-outline-primary text-end">Baca Selengkapnya</a>
+         </div>
+      </div>
+    </div>
+
+    <!-- TKR-->
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="https://images.pexels.com/photos/32797861/pexels-photo-32797861.jpeg" class="card-img-top" alt="Jurusan TKR">
+        <div class="card-body">
+          <h5 class="card-title">Otomotif</h5>
+          <p class="card-text">teknik kendaran ringan. mempelajari, kelistrikan mobil, dan menejemen bengkel</p>
+          <h6 class="card-title">siswa:130</h6>
+          <h6 class="card-title">bengkel:1 unit produksi</h6>
+        <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 195%"></div>
+</div>
+<br>
+<a href="otomotif.html" class="btn btn-outline-primary text-end">Baca Selengkapnya</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-primary py-5">
+  <div class="container">
+    <div class="row text-center text-md-start">
+
+      <!-- Item 1 -->
+      <div class="col-md-3 mb-4 mb-md-0">
+        <div class="d-flex align-items-center justify-content-center justify-content-md-start text-warning">
+          <i class="bi bi-people-fill fs-1 me-3"></i>
+          <div>
+            <h2 class="fw-bold mb-0">2329</h2>
+            <p class="mb-0 fs-5">Siswa Aktif</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="col-md-3 mb-4 mb-md-0">
+        <div class="d-flex align-items-center justify-content-center justify-content-md-start text-warning">
+          <i class="bi bi-star-fill fs-1 me-3"></i>
+          <div>
+            <h2 class="fw-bold mb-0">93%</h2>
+            <p class="mb-0 fs-5">Keterserapan</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="col-md-3 mb-4 mb-md-0">
+        <div class="d-flex align-items-center justify-content-center justify-content-md-start text-warning">
+          <i class="bi bi-file-earmark-text-fill fs-1 me-3"></i>
+          <div>
+            <h2 class="fw-bold mb-0">A</h2>
+            <p class="mb-0 fs-5">Akreditasi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="col-md-3">
+        <div class="d-flex align-items-center justify-content-center justify-content-md-start text-warning">
+          <i class="bi bi-diagram-3-fill fs-1 me-3"></i>
+          <div>
+            <h2 class="fw-bold mb-0">130</h2>
+            <p class="mb-0 fs-5">Mitra Kerja</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<br>
+
+  <!-- Manajemen Data -->
+
+<h3 align="center" id="siswa"><b></b>Tabel Data Siswa</b></h3>
+<p align="center">Kelola status dari administrasi siswa secara real-time</p>
+
+<div class="alert alert-primary alert-dismissible fade show" role="alert">
+     <strong>Berhasil!</strong> Kamu sudah login.
+     <button
+       type="button"
+       class="btn-close"
+       data-bs-dismiss="alert"
+       aria-label="Close">
+      </button>
+    </div>
+
+  <div class="text-end">
+  <button class="btn-primary btn-Ig">Tambah Data Siswa</button>
+  <button class="btn btn-outline-secondary btn-Ig">Ekspor for Excel</button>
+</div>
+
+  <table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark text-center">
+      <tr>
+        <th>No</th>
+        <th>Foto</th>
+        <th>Nama</th>
+        <th>Kelas</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="text-center">
+        <td>1</td>
+        <td>
+          <img src="https://ameltrias.com/panduan-lengkap-membuat-pas-foto-ijazah-smp-di-malang-indonesia/" 
+               class="rounded-circle" 
+               width="40" height="40" 
+               alt="Andi">
+        </td>
+        <td class="text-start">sila</td>
+        <td>X RPL 1</td>
+        <td><span class="badge bg-success">Aktif</span></td>
+        <td>
+          <button type="button" class="btn btn-sm btn-warning me-1">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger">Hapus</button>
+        </td>
+      </tr>
+
+      <tr class="text-center">
+        <td>2</td>
+        <td>
+          <img src="https://www.google.com/imgres?q=foto%20ijazah&imgurl=https%3A%2F%2Fameltrias.com%2Fwp-content%2Fuploads%2F2025%2F02%2Fpas-foto-ijazah-smp-malang-indonesia-ameltrias-3.jpg&imgrefurl=https%3A%2F%2Fameltrias.com%2Fpanduan-lengkap-membuat-pas-foto-ijazah-smp-di-malang-indonesia%2F&docid=M_Uashwz2KTs0M&tbnid=Voqn1HcCcZn2xM&vet=12ahUKEwj0lrKry_mTAxUU3TgGHb9CAD4QnPAOegQIMhAA..i&w=400&h=600&hcb=2&ved=2ahUKEwj0lrKry_mTAxUU3TgGHb9CAD4QnPAOegQIMhAA" 
+               class="rounded-circle" 
+               width="40" height="40" 
+               alt="Budi">
+        </td>
+        <td class="text-start">sela</td>
+        <td>X TKJ 2</td>
+        <td><span class="badge bg-warning text-dark">Izin</span></td>
+        <td>
+          <button type="button" class="btn btn-sm btn-warning me-1">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger">Hapus</button>
+        </td>
+      </tr>
+
+      <tr class="text-center">
+        <td>3</td>
+        <td>
+          <img src="https://www.pinterest.com/pin/670121619585171923/" 
+               class="rounded-circle" 
+               width="40" height="40" 
+               alt="Siti">
+        </td>
+        <td class="text-start">sinta</td>
+        <td>X DKV 1</td>
+        <td><span class="badge bg-danger">Tidak Hadir</span></td>
+        <td>
+          <button type="button" class="btn btn-sm btn-warning me-1">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger">Hapus</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+
+  <!-- PAGINATION -->
+  <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled">
+        <a class="page-link">Previous</a>
+      </li>
+      <li class="page-item active">
+        <a class="page-link">1</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link">2</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link">Next</a>
+      </li>
+    </ul>
+  </nav>
+</section>
+
+<h2 class="text-center mb-3 fw-bold">Statistik Kehadiran</h2>
+            <p class=" text-center text-muted small mb-4">Statistik Kehadiran siswa secara real-time</p>
+
+    <div class="progress my-4 mx-auto w-80" style="height: 25px;">
+        <div class="progress-bar bg-success" style="width: 33%">Hadir 33,33% </div>
+        <div class="progress-bar bg-warning text-dark" style="width: 33%">Hadir 33,33% </div>
+        <div class="progress-bar bg-danger" style="width: 33%">Tidak Hadir 33,33% </div>
+    </div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Section Hubungi Kami -->
+<section id="kontak" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Hubungi Kami</h2>
+            <p class="text-muted">Hubungi kami untuk informasi lebih lanjut</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Mentor 1 -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <!-- Link gambar otomatis 1:1 -->
+                    <img src="https://images.pexels.com/photos/20858525/pexels-photo-20858525.jpeg" class="card-img-top" alt="Mentor 1">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1">Walter White</h6>
+                        <p class="text-primary small mb-2">Mentor Web Development</p>
+                        <p class="card-text small text-muted">Pembuatan situs web dari sisi front-end (HTML, CSS, JS), basis data (PHP, MySQL), hingga full-stack.</p>
+                        <div class="social-links mt-3">
+                            <a href="#" class="text-muted me-2"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="text-muted me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mentor 2 -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <img src="https://images.pexels.com/photos/16160895/pexels-photo-16160895.jpeg" class="card-img-top" alt="Mentor 2">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1">Sarah Johnson</h6>
+                        <p class="text-primary small mb-2">Mentor Back End Developer</p>
+                        <p class="card-text small text-muted">Mengatur logika, server, dan basis data (database) agar website berfungsi di balik layar.</p>
+                        <div class="social-links mt-3">
+                            <a href="#" class="text-muted me-2"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="text-muted me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mentor 3 -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <img src="https://images.pexels.com/photos/3370021/pexels-photo-3370021.jpeg" class="card-img-top" alt="Mentor 3">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1">William Anderson</h6>
+                        <p class="text-primary small mb-2">Mentor Website Builder</p>
+                        <p class="card-text small text-muted">Menggunakan platform seperti WordPress atau Shopify untuk membangun situs tanpa koding mendalam.</p>
+                        <div class="social-links mt-3">
+                            <a href="#" class="text-muted me-2"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="text-muted me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mentor 4 -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <img src="https://images.pexels.com/photos/19087202/pexels-photo-19087202.jpeg" class="card-img-top" alt="Mentor 4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1">Amanda Rose</h6>
+                        <p class="text-primary small mb-2">Mentor UI/UX Design</p>
+                        <p class="card-text small text-muted">Fokus pada estetika, tata letak, warna, dan pengalaman pengguna menggunakan alat seperti Figma.</p>
+                        <div class="social-links mt-3">
+                            <a href="#" class="text-muted me-2"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="text-muted me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Hubungi Kami -->
+<section id="kontak" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Hubungi Kami</h2>
+            <p class="text-muted">Hubungi kami untuk informasi lebih lanjut</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Informasi Kontak -->
+            <div class="col-md-4">
+                <div class="d-flex align-items-center mb-4 p-3 bg-white shadow-sm rounded">
+                    <div class="bg-primary text-white rounded p-3 me-3">
+                        <i class="bi bi-geo-alt-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold mb-0">Lokasi Kami</p>
+                        <small class="text-muted">Jl. Mercusuar Raya, Jakarta Selatan</small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-4 p-3 bg-white shadow-sm rounded">
+                    <div class="bg-primary text-white rounded p-3 me-3">
+                        <i class="bi bi-telephone-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold mb-0">Telephone</p>
+                        <small class="text-muted">+658761889286</small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center p-3 bg-white shadow-sm rounded">
+                    <div class="bg-primary text-white rounded p-3 me-3">
+                        <i class="bi bi-envelope-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold mb-0">Email</p>
+                        <small class="text-muted">smkdigital@gmail.com</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulir Pesan -->
+<div class="col-md-7">
+    <div class="card border-0 shadow-sm p-4">
+        <p class="text-primary fw-bold mb-1">BUTUH BANTUAN?</p>
+            <h4 class="fw-bold mb-4">Kirim Pesan</h4>
+            <form>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <input type="text" class="form-control border-0 bg-light p-3" placeholder="Masukkan Nama">
+                </div>
+                <div class="col-md-6">
+                    <input type="email" class="form-control border-0 bg-light p-3" placeholder="Masukkan Email">
+                </div>
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control border-0 bg-light p-3" placeholder="Masukkan Subjek">
+                </div>
+                <div class="mb-3">
+                    <textarea class="form-control border-0 bg-light p-3" rows="4" placeholder="Pesan"></textarea>
+                </div>
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary px-4 py-2">Kirim Pesan</button>
+                </div>
+                </form>
+                </div>
+            </div>

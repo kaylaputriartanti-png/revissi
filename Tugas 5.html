@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite | Healthy Catering & Organic Food</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fcfdfa; color: #2d3e2d; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Sticky Navbar Effect */
+        .nav-scrolled {
+            background-color: rgba(252, 253, 250, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(74, 93, 66, 0.1);
+            padding: 0.75rem 2rem !important;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(252,253,250,1)), url('https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .organic-green { background-color: #4a5d42; }
+        .text-organic { color: #4a5d42; }
+        .bg-sage { background-color: #e8ede4; }
+        .btn-organic { background-color: #4a5d42; color: white; transition: all 0.3s; }
+        .btn-organic:hover { background-color: #364531; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 p-6 px-10 flex justify-between items-center transition-all duration-300">
+        <div class="flex items-center gap-2 text-2xl font-bold text-organic">
+            <i class="fas fa-leaf"></i> Fresh<span class="font-light italic text-gray-500">Bite</span>
+        </div>
+        <div class="hidden md:flex gap-10 text-xs uppercase font-bold tracking-widest text-gray-600">
+            <a href="#home" class="hover:text-green-700 transition">Home</a>
+            <a href="#about" class="hover:text-green-700 transition">About</a>
+            <a href="#gallery" class="hover:text-green-700 transition">Menu</a>
+            <a href="#faq" class="hover:text-green-700 transition">FAQ</a>
+            <a href="#footer" class="hover:text-green-700 transition">Contact</a>
+        </div>
+        <button class="btn-organic px-6 py-2 rounded-full text-sm font-bold shadow-lg">Pesan Sekarang</button>
+    </nav>
+
+    <section id="home" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-4">
+        <h1 class="text-5xl md:text-7xl text-organic mb-6 leading-tight">Nutrisi Murni untuk<br><span class="italic">Hidup yang Berarti</span></h1>
+        <p class="text-lg md:text-xl text-gray-600 max-w-2xl mb-10 leading-relaxed">Nikmati katering sehat dengan bahan 100% organik langsung dari petani lokal. Bersih, segar, dan lezat.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#gallery" class="btn-organic px-10 py-4 rounded-full font-bold text-lg shadow-xl">Cek Koleksi Menu</a>
+            <a href="#about" class="bg-white border border-gray-200 px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-50 transition">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+        <div class="relative">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Healthy Food" class="rounded-[2.5rem] shadow-2xl">
+            <div class="absolute -bottom-10 -right-10 bg-sage p-8 rounded-3xl shadow-xl border-4 border-white hidden md:block">
+                <span class="block text-4xl font-bold text-organic">100%</span>
+                <span class="text-xs uppercase tracking-widest font-bold opacity-60">Organik & Bersih</span>
+            </div>
+        </div>
+        <div>
+            <h2 class="text-4xl text-organic mb-8 leading-tight">Mengapa FreshBite Spesial?</h2>
+            <p class="text-gray-500 text-lg leading-relaxed mb-6">Kami percaya bahwa kesehatan dimulai dari piring Anda. Setiap hidangan diolah dengan teknik memasak minimalis untuk menjaga nutrisi tetap utuh, tanpa MSG, dan tanpa pengawet buatan.</p>
+            <p class="text-gray-500 text-lg leading-relaxed mb-8">Komitmen kami adalah menyajikan makanan katering yang tidak hanya sehat, tapi juga memanjakan lidah Anda setiap harinya.</p>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-check-circle text-organic"></i>
+                    <span class="text-sm font-bold text-gray-600">Eco-Friendly Packaging</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-check-circle text-organic"></i>
+                    <span class="text-sm font-bold text-gray-600">No Hidden Sugar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 organic-green text-white">
+        <div class="max-w-7xl mx-auto px-10 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+            <div>
+                <span class="block text-5xl font-bold mb-2">500+</span>
+                <span class="text-xs uppercase tracking-widest opacity-80">Pelanggan Aktif</span>
+            </div>
+            <div>
+                <span class="block text-5xl font-bold mb-2">12k</span>
+                <span class="text-xs uppercase tracking-widest opacity-80">Porsi Terkirim</span>
+            </div>
+            <div>
+                <span class="block text-5xl font-bold mb-2">100%</span>
+                <span class="text-xs uppercase tracking-widest opacity-80">Bahan Alami</span>
+            </div>
+            <div>
+                <span class="block text-5xl font-bold mb-2">15+</span>
+                <span class="text-xs uppercase tracking-widest opacity-80">Petani Lokal</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-10 max-w-7xl mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl text-organic mb-4">Langkah Menuju Hidup Sehat</h2>
+            <p class="text-gray-400 font-bold uppercase tracking-widest text-xs">Proses Kami Sangat Sederhana</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-16">
+            <div class="text-center group">
+                <div class="w-24 h-24 bg-sage rounded-full flex items-center justify-center mx-auto mb-8 text-3xl text-organic group-hover:scale-110 transition shadow-inner">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">1. Pilih Paket</h4>
+                <p class="text-gray-500 leading-relaxed">Pilih paket katering mingguan atau bulanan yang sesuai dengan tujuan kesehatan Anda.</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-24 h-24 bg-sage rounded-full flex items-center justify-center mx-auto mb-8 text-3xl text-organic group-hover:scale-110 transition shadow-inner">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">2. Kami Masak</h4>
+                <p class="text-gray-500 leading-relaxed">Chef kami menyiapkan hidangan segar setiap pagi dengan bahan organik pilihan dan higienis.</p>
+            </div>
+            <div class="text-center group">
+                <div class="w-24 h-24 bg-sage rounded-full flex items-center justify-center mx-auto mb-8 text-3xl text-organic group-hover:scale-110 transition shadow-inner">
+                    <i class="fas fa-moped"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-4">3. Pengiriman Instan</h4>
+                <p class="text-gray-500 leading-relaxed">Makanan diantar langsung ke pintu rumah atau kantor Anda tepat sebelum jam makan siang.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-32 bg-sage/30">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl text-organic mb-4">Menu Unggulan Kami</h2>
+            <p class="text-gray-400 font-bold uppercase tracking-[0.2em] text-xs">Sehat, Segar, dan Terjangkau</p>
+        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-6">
+            <div class="bg-white p-4 rounded-[2rem] shadow-sm hover:shadow-xl transition group">
+                <div class="overflow-hidden rounded-2xl mb-6">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Salmon Zen Bowl</h3>
+                <p class="text-organic font-bold text-xl mb-4">Rp 75.000</p>
+                <button class="w-full bg-sage text-organic py-3 rounded-xl font-bold hover:bg-organic-green hover:text-white transition">Pesan Menu</button>
+            </div>
+            <div class="bg-white p-4 rounded-[2rem] shadow-sm hover:shadow-xl transition group">
+                <div class="overflow-hidden rounded-2xl mb-6">
+                    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=500&q=80" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Organic Green Mix</h3>
+                <p class="text-organic font-bold text-xl mb-4">Rp 45.000</p>
+                <button class="w-full bg-sage text-organic py-3 rounded-xl font-bold hover:bg-organic-green hover:text-white transition">Pesan Menu</button>
+            </div>
+            <div class="bg-white p-4 rounded-[2rem] shadow-sm hover:shadow-xl transition group">
+                <div class="overflow-hidden rounded-2xl mb-6">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=80" class="w-full h-64 object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Avocado Feast</h3>
+                <p class="text-organic font-bold text-xl mb-4">Rp 60.000</p>
+                <button class="w-full bg-sage text-organic py-3 rounded-xl font-bold hover:bg-organic-green hover:text-white transition">Pesan Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-32 px-6">
+        <h2 class="text-4xl text-center text-organic mb-20 italic">Kata Mereka Tentang FreshBite</h2>
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
+            <div class="border-l-4 border-sage pl-8 py-4">
+                <p class="text-2xl text-gray-600 italic mb-6 leading-relaxed">"Program katering 1 bulannya sangat membantu saya menurunkan berat badan dengan cara yang tetap lezat. Menu-menunya tidak pernah membosankan!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-sage rounded-full flex items-center justify-center font-bold text-organic">AM</div>
+                    <div>
+                        <p class="font-bold text-organic">Andini Meutia</p>
+                        <p class="text-xs text-gray-400">Pekerja Kantoran</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-l-4 border-sage pl-8 py-4">
+                <p class="text-2xl text-gray-600 italic mb-6 leading-relaxed">"Sangat sulit mencari katering yang benar-benar bersih dan organik. Akhirnya ketemu FreshBite. Rasanya sangat segar!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-sage rounded-full flex items-center justify-center font-bold text-organic">RP</div>
+                    <div>
+                        <p class="font-bold text-organic">Robby Pratama</p>
+                        <p class="text-xs text-gray-400">Fitness Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-10">
+            <h2 class="text-4xl text-organic mb-16 text-center italic">Pertanyaan Sering Diajukan</h2>
+            <div class="space-y-8">
+                <div class="border-b border-gray-100 pb-6">
+                    <h4 class="text-lg font-bold text-organic mb-2">Apakah semua bahan benar-benar organik?</h4>
+                    <p class="text-gray-500">Ya, kami bekerja sama dengan komunitas petani lokal yang tersertifikasi organik untuk memastikan kualitas bahan terbaik tanpa pestisida kimia.</p>
+                </div>
+                <div class="border-b border-gray-100 pb-6">
+                    <h4 class="text-lg font-bold text-organic mb-2">Bisakah saya kustomisasi menu diet?</h4>
+                    <p class="text-gray-500">Tentu! Kami menyediakan opsi konsultasi nutrisi gratis untuk pelanggan paket bulanan guna menyesuaikan kalori dengan target Anda.</p>
+                </div>
+                <div class="border-b border-gray-100 pb-6">
+                    <h4 class="text-lg font-bold text-organic mb-2">Area pengiriman mana saja?</h4>
+                    <p class="text-gray-500">Saat ini kami melayani seluruh area Jakarta, Tangerang Selatan, dan Depok. Pengiriman dilakukan setiap pagi mulai pukul 09.00 WIB.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-10">
+        <div class="max-w-5xl mx-auto bg-sage rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-4xl text-organic mb-6 font-bold">Dapatkan Tips Nutrisi Mingguan</h2>
+                <p class="text-gray-600 mb-10 max-w-lg mx-auto">Daftar newsletter kami untuk promo eksklusif dan artikel kesehatan gratis setiap minggu langsung di email Anda.</p>
+                <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Email Anda" class="flex-1 px-6 py-4 rounded-full border-none focus:ring-2 focus:ring-green-700 outline-none shadow-sm">
+                    <button type="button" class="btn-organic px-8 py-4 rounded-full font-bold">Gabung</button>
+                </form>
+            </div>
+            <i class="fas fa-leaf absolute -bottom-10 -left-10 text-9xl text-white/20 rotate-45"></i>
+        </div>
+    </section>
+
+    <footer id="footer" class="bg-[#2d3e2d] text-white pt-24 pb-10">
+        <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-4 gap-16 border-b border-white/10 pb-20">
+            <div class="md:col-span-2">
+                <h2 class="text-3xl font-bold mb-6">Fresh<span class="font-light italic text-gray-400">Bite</span></h2>
+                <p class="text-sm text-gray-400 leading-relaxed mb-6 italic">"Menyediakan kebaikan alam untuk tubuh Anda, setiap hari."</p>
+                <p class="text-sm text-gray-400 leading-relaxed mb-6">Jalan Organik No. 88, Kebayoran Baru, Jakarta Selatan</p>
+                <div class="flex gap-4 text-2xl">
+                    <a href="#" class="hover:text-green-400 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-green-400 transition"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="hover:text-green-400 transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Navigasi</h4>
+                <ul class="text-sm space-y-3 text-gray-400">
+                    <li><a href="#about" class="hover:text-white transition">Tentang Kami</a></li>
+                    <li><a href="#gallery" class="hover:text-white transition">Menu Sehat</a></li>
+                    <li><a href="#faq" class="hover:text-white transition">Tanya Jawab</a></li>
+                    <li><a href="#testimonials" class="hover:text-white transition">Testimonial</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest">Kontak</h4>
+                <p class="text-sm text-gray-400">info@freshbite.co.id</p>
+                <p class="text-sm text-gray-400 mt-2">+62 812 3456 7890</p>
+            </div>
+        </div>
+        <div class="text-center mt-10 text-[10px] text-gray-500 uppercase tracking-[0.5em]">
+            © 2026 FreshBite Healthy Catering - Vocational Project
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Logic
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
